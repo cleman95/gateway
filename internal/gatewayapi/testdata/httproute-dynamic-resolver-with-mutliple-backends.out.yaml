@@ -180,6 +180,7 @@ xdsIR:
           name: httproute-1
           namespace: default
         name: httproute/default/httproute-1/rule/0/match/-1/gateway_envoyproxy_io
+        originalHostname: gateway.envoyproxy.io
     readyListener:
       address: 0.0.0.0
       ipFamily: IPv4

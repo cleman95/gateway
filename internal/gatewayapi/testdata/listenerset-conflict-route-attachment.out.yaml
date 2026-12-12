@@ -374,6 +374,7 @@ xdsIR:
           name: route-attached-to-gateway-winner
           namespace: default
         name: httproute/default/route-attached-to-gateway-winner/rule/0/match/-1/gateway-winner_example_com
+        originalHostname: gateway-winner.example.com
     - address: 0.0.0.0
       externalPort: 80
       hostnames:
@@ -415,6 +416,7 @@ xdsIR:
           name: route-attached-to-listenerset-winner
           namespace: default
         name: httproute/default/route-attached-to-listenerset-winner/rule/0/match/-1/listenerset-winner_example_com
+        originalHostname: listenerset-winner.example.com
     readyListener:
       address: 0.0.0.0
       ipFamily: IPv4

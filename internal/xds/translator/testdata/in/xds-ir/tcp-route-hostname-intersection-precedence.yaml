@@ -1,0 +1,38 @@
+tcp:
+- name: "tls-passthrough"
+  address: "::"
+  port: 10080
+  routes:
+  # The IR routes are already sorted by hostname specificity and their SNI
+  # ownership is resolved by the gatewayapi translator: the exact route's
+  # filter chain comes first even though it was created after the wildcard
+  # one, and both chains keep distinct server names so Envoy does not reject
+  # the listener for duplicate filter chain matches.
+  - name: "tlsroute/default/exact-newer"
+    originalHostnames:
+    - abc.example.com
+    tls:
+      inspector:
+        snis:
+        - abc.example.com
+    destination:
+      name: "exact-newer-dest"
+      settings:
+      - endpoints:
+        - host: "1.2.3.5"
+          port: 50000
+        name: "exact-newer-dest/backend/0"
+  - name: "tlsroute/default/wildcard-older"
+    originalHostnames:
+    - "*.example.com"
+    tls:
+      inspector:
+        snis:
+        - "*.example.com"
+    destination:
+      name: "wildcard-older-dest"
+      settings:
+      - endpoints:
+        - host: "1.2.3.4"
+          port: 50000
+        name: "wildcard-older-dest/backend/0"

@@ -223,6 +223,7 @@ xdsIR:
           name: grpcroute-1
           namespace: default
         name: grpcroute/default/grpcroute-1/rule/0/match/0/grpc_example_com
+        originalHostname: grpc.example.com
         pathMatch:
           distinct: false
           name: ""

@@ -263,6 +263,8 @@ xdsIR:
             name: btp-tls-1-circuit-breaker
             namespace: envoy-gateway
         name: tlsroute/default/tlsroute-1
+        originalHostnames:
+        - foo.com
         tls:
           inspector:
             snis:
@@ -299,6 +301,8 @@ xdsIR:
             name: btp-tls-1-circuit-breaker
             namespace: envoy-gateway
         name: tlsroute/default/tlsroute-1
+        originalHostnames:
+        - foo.com
         tls:
           inspector:
             snis:

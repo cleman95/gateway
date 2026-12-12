@@ -259,6 +259,7 @@ xdsIR:
             name: my-app-rate-limit
             namespace: default
         name: httproute/default/my-app/rule/0/match/0/myapp_example_com
+        originalHostname: myapp.example.com
         pathMatch:
           distinct: false
           name: ""

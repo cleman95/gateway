@@ -235,6 +235,8 @@ xdsIR:
           name: tlsroute-1
           namespace: default
         name: tlsroute/default/tlsroute-1
+        originalHostnames:
+        - foo.example.com
         tls:
           inspector:
             snis:
@@ -269,6 +271,8 @@ xdsIR:
           name: tlsroute-2
           namespace: default
         name: tlsroute/default/tlsroute-2
+        originalHostnames:
+        - bar.example.com
         tls:
           inspector:
             snis:
@@ -303,6 +307,8 @@ xdsIR:
           name: tlsroute-3
           namespace: default
         name: tlsroute/default/tlsroute-3
+        originalHostnames:
+        - baz.example.com
         tls:
           inspector:
             snis:

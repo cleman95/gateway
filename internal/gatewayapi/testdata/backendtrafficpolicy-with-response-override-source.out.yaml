@@ -355,6 +355,7 @@ xdsIR:
             name: policy-local-source
             namespace: default
         name: httproute/default/httproute-local/rule/0/match/0/local_envoyproxy_io
+        originalHostname: local.envoyproxy.io
         pathMatch:
           distinct: false
           name: ""
@@ -401,6 +402,7 @@ xdsIR:
             name: policy-backend-source
             namespace: default
         name: httproute/default/httproute-backend/rule/0/match/0/backend_envoyproxy_io
+        originalHostname: backend.envoyproxy.io
         pathMatch:
           distinct: false
           name: ""
@@ -447,6 +449,7 @@ xdsIR:
             name: policy-all-source
             namespace: default
         name: httproute/default/httproute-all/rule/0/match/0/all_envoyproxy_io
+        originalHostname: all.envoyproxy.io
         pathMatch:
           distinct: false
           name: ""

@@ -33,108 +33,108 @@ func TestBuildOverlapKey(t *testing.T) {
 		{
 			name: "identical exact path and hostname",
 			a: &ir.HTTPRoute{
-				Hostname:  "example.com",
-				PathMatch: &ir.StringMatch{Exact: new("/foo")},
+				OriginalHostname: "example.com",
+				PathMatch:        &ir.StringMatch{Exact: new("/foo")},
 			},
 			b: &ir.HTTPRoute{
-				Hostname:  "example.com",
-				PathMatch: &ir.StringMatch{Exact: new("/foo")},
+				OriginalHostname: "example.com",
+				PathMatch:        &ir.StringMatch{Exact: new("/foo")},
 			},
 			overlap: true,
 		},
 		{
 			name: "different exact paths",
 			a: &ir.HTTPRoute{
-				Hostname:  "example.com",
-				PathMatch: &ir.StringMatch{Exact: new("/foo")},
+				OriginalHostname: "example.com",
+				PathMatch:        &ir.StringMatch{Exact: new("/foo")},
 			},
 			b: &ir.HTTPRoute{
-				Hostname:  "example.com",
-				PathMatch: &ir.StringMatch{Exact: new("/bar")},
+				OriginalHostname: "example.com",
+				PathMatch:        &ir.StringMatch{Exact: new("/bar")},
 			},
 			overlap: false,
 		},
 		{
 			name: "different hostnames",
 			a: &ir.HTTPRoute{
-				Hostname:  "a.example.com",
-				PathMatch: &ir.StringMatch{Exact: new("/foo")},
+				OriginalHostname: "a.example.com",
+				PathMatch:        &ir.StringMatch{Exact: new("/foo")},
 			},
 			b: &ir.HTTPRoute{
-				Hostname:  "b.example.com",
-				PathMatch: &ir.StringMatch{Exact: new("/foo")},
+				OriginalHostname: "b.example.com",
+				PathMatch:        &ir.StringMatch{Exact: new("/foo")},
 			},
 			overlap: false,
 		},
 		{
 			name: "identical prefix paths are detected as overlap",
 			a: &ir.HTTPRoute{
-				Hostname:  "example.com",
-				PathMatch: &ir.StringMatch{Prefix: new("/api")},
+				OriginalHostname: "example.com",
+				PathMatch:        &ir.StringMatch{Prefix: new("/api")},
 			},
 			b: &ir.HTTPRoute{
-				Hostname:  "example.com",
-				PathMatch: &ir.StringMatch{Prefix: new("/api")},
+				OriginalHostname: "example.com",
+				PathMatch:        &ir.StringMatch{Prefix: new("/api")},
 			},
 			overlap: true,
 		},
 		{
 			name: "nil path matches are detected as overlap",
 			a: &ir.HTTPRoute{
-				Hostname: "example.com",
+				OriginalHostname: "example.com",
 			},
 			b: &ir.HTTPRoute{
-				Hostname: "example.com",
+				OriginalHostname: "example.com",
 			},
 			overlap: true,
 		},
 		{
 			name: "nil path and root prefix path are detected as overlap",
 			a: &ir.HTTPRoute{
-				Hostname: "example.com",
+				OriginalHostname: "example.com",
 			},
 			b: &ir.HTTPRoute{
-				Hostname:  "example.com",
-				PathMatch: &ir.StringMatch{Prefix: new("/")},
+				OriginalHostname: "example.com",
+				PathMatch:        &ir.StringMatch{Prefix: new("/")},
 			},
 			overlap: true,
 		},
 		{
 			name: "path prefixes with equivalent trailing slash are detected as overlap",
 			a: &ir.HTTPRoute{
-				Hostname:  "example.com",
-				PathMatch: &ir.StringMatch{Prefix: new("/api")},
+				OriginalHostname: "example.com",
+				PathMatch:        &ir.StringMatch{Prefix: new("/api")},
 			},
 			b: &ir.HTTPRoute{
-				Hostname:  "example.com",
-				PathMatch: &ir.StringMatch{Prefix: new("/api/")},
+				OriginalHostname: "example.com",
+				PathMatch:        &ir.StringMatch{Prefix: new("/api/")},
 			},
 			overlap: true,
 		},
 		{
 			name: "exact vs prefix same value not overlap",
 			a: &ir.HTTPRoute{
-				Hostname:  "example.com",
-				PathMatch: &ir.StringMatch{Exact: new("/foo")},
+				OriginalHostname: "example.com",
+				PathMatch:        &ir.StringMatch{Exact: new("/foo")},
 			},
 			b: &ir.HTTPRoute{
-				Hostname:  "example.com",
-				PathMatch: &ir.StringMatch{Prefix: new("/foo")},
+				OriginalHostname: "example.com",
+				PathMatch:        &ir.StringMatch{Prefix: new("/foo")},
 			},
 			overlap: false,
 		},
 		{
 			name: "identical exact path with identical header matches",
 			a: &ir.HTTPRoute{
-				Hostname:  "example.com",
-				PathMatch: &ir.StringMatch{Exact: new("/foo")},
+				OriginalHostname: "example.com",
+				PathMatch:        &ir.StringMatch{Exact: new("/foo")},
 				HeaderMatches: []*ir.StringMatch{
 					{Name: "X-Custom", Exact: new("val1")},
 				},
 			},
 			b: &ir.HTTPRoute{
-				Hostname:  "example.com",
-				PathMatch: &ir.StringMatch{Exact: new("/foo")},
+				OriginalHostname: "example.com",
+				PathMatch:        &ir.StringMatch{Exact: new("/foo")},
 				HeaderMatches: []*ir.StringMatch{
 					{Name: "X-Custom", Exact: new("val1")},
 				},
@@ -144,15 +144,15 @@ func TestBuildOverlapKey(t *testing.T) {
 		{
 			name: "identical exact path with different header matches",
 			a: &ir.HTTPRoute{
-				Hostname:  "example.com",
-				PathMatch: &ir.StringMatch{Exact: new("/foo")},
+				OriginalHostname: "example.com",
+				PathMatch:        &ir.StringMatch{Exact: new("/foo")},
 				HeaderMatches: []*ir.StringMatch{
 					{Name: "X-Custom", Exact: new("val1")},
 				},
 			},
 			b: &ir.HTTPRoute{
-				Hostname:  "example.com",
-				PathMatch: &ir.StringMatch{Exact: new("/foo")},
+				OriginalHostname: "example.com",
+				PathMatch:        &ir.StringMatch{Exact: new("/foo")},
 				HeaderMatches: []*ir.StringMatch{
 					{Name: "X-Custom", Exact: new("val2")},
 				},
@@ -162,30 +162,30 @@ func TestBuildOverlapKey(t *testing.T) {
 		{
 			name: "identical exact path one has headers other does not",
 			a: &ir.HTTPRoute{
-				Hostname:  "example.com",
-				PathMatch: &ir.StringMatch{Exact: new("/foo")},
+				OriginalHostname: "example.com",
+				PathMatch:        &ir.StringMatch{Exact: new("/foo")},
 				HeaderMatches: []*ir.StringMatch{
 					{Name: "X-Custom", Exact: new("val1")},
 				},
 			},
 			b: &ir.HTTPRoute{
-				Hostname:  "example.com",
-				PathMatch: &ir.StringMatch{Exact: new("/foo")},
+				OriginalHostname: "example.com",
+				PathMatch:        &ir.StringMatch{Exact: new("/foo")},
 			},
 			overlap: false,
 		},
 		{
 			name: "header names are compared case-insensitively",
 			a: &ir.HTTPRoute{
-				Hostname:  "example.com",
-				PathMatch: &ir.StringMatch{Exact: new("/foo")},
+				OriginalHostname: "example.com",
+				PathMatch:        &ir.StringMatch{Exact: new("/foo")},
 				HeaderMatches: []*ir.StringMatch{
 					{Name: "X-Custom", Exact: new("val1")},
 				},
 			},
 			b: &ir.HTTPRoute{
-				Hostname:  "example.com",
-				PathMatch: &ir.StringMatch{Exact: new("/foo")},
+				OriginalHostname: "example.com",
+				PathMatch:        &ir.StringMatch{Exact: new("/foo")},
 				HeaderMatches: []*ir.StringMatch{
 					{Name: "x-custom", Exact: new("val1")},
 				},
@@ -195,16 +195,16 @@ func TestBuildOverlapKey(t *testing.T) {
 		{
 			name: "header matches in different order still overlap",
 			a: &ir.HTTPRoute{
-				Hostname:  "example.com",
-				PathMatch: &ir.StringMatch{Exact: new("/foo")},
+				OriginalHostname: "example.com",
+				PathMatch:        &ir.StringMatch{Exact: new("/foo")},
 				HeaderMatches: []*ir.StringMatch{
 					{Name: "X-A", Exact: new("1")},
 					{Name: "X-B", Exact: new("2")},
 				},
 			},
 			b: &ir.HTTPRoute{
-				Hostname:  "example.com",
-				PathMatch: &ir.StringMatch{Exact: new("/foo")},
+				OriginalHostname: "example.com",
+				PathMatch:        &ir.StringMatch{Exact: new("/foo")},
 				HeaderMatches: []*ir.StringMatch{
 					{Name: "X-B", Exact: new("2")},
 					{Name: "X-A", Exact: new("1")},
@@ -215,15 +215,15 @@ func TestBuildOverlapKey(t *testing.T) {
 		{
 			name: "identical exact path with identical query param matches",
 			a: &ir.HTTPRoute{
-				Hostname:  "example.com",
-				PathMatch: &ir.StringMatch{Exact: new("/foo")},
+				OriginalHostname: "example.com",
+				PathMatch:        &ir.StringMatch{Exact: new("/foo")},
 				QueryParamMatches: []*ir.StringMatch{
 					{Name: "key", Exact: new("value")},
 				},
 			},
 			b: &ir.HTTPRoute{
-				Hostname:  "example.com",
-				PathMatch: &ir.StringMatch{Exact: new("/foo")},
+				OriginalHostname: "example.com",
+				PathMatch:        &ir.StringMatch{Exact: new("/foo")},
 				QueryParamMatches: []*ir.StringMatch{
 					{Name: "key", Exact: new("value")},
 				},
@@ -233,14 +233,14 @@ func TestBuildOverlapKey(t *testing.T) {
 		{
 			name: "query param matches in different order still overlap",
 			a: &ir.HTTPRoute{
-				Hostname: "example.com",
+				OriginalHostname: "example.com",
 				QueryParamMatches: []*ir.StringMatch{
 					{Name: "a", Exact: new("1")},
 					{Name: "b", Exact: new("2")},
 				},
 			},
 			b: &ir.HTTPRoute{
-				Hostname: "example.com",
+				OriginalHostname: "example.com",
 				QueryParamMatches: []*ir.StringMatch{
 					{Name: "b", Exact: new("2")},
 					{Name: "a", Exact: new("1")},
@@ -251,14 +251,14 @@ func TestBuildOverlapKey(t *testing.T) {
 		{
 			name: "cookie matches in different order still overlap",
 			a: &ir.HTTPRoute{
-				Hostname: "example.com",
+				OriginalHostname: "example.com",
 				CookieMatches: []*ir.StringMatch{
 					{Name: "a", Exact: new("1")},
 					{Name: "b", Exact: new("2")},
 				},
 			},
 			b: &ir.HTTPRoute{
-				Hostname: "example.com",
+				OriginalHostname: "example.com",
 				CookieMatches: []*ir.StringMatch{
 					{Name: "b", Exact: new("2")},
 					{Name: "a", Exact: new("1")},
@@ -269,42 +269,42 @@ func TestBuildOverlapKey(t *testing.T) {
 		{
 			name: "identical regex path matches are detected as overlap",
 			a: &ir.HTTPRoute{
-				Hostname:  "example.com",
-				PathMatch: &ir.StringMatch{SafeRegex: new("/foo.*")},
+				OriginalHostname: "example.com",
+				PathMatch:        &ir.StringMatch{SafeRegex: new("/foo.*")},
 			},
 			b: &ir.HTTPRoute{
-				Hostname:  "example.com",
-				PathMatch: &ir.StringMatch{SafeRegex: new("/foo.*")},
+				OriginalHostname: "example.com",
+				PathMatch:        &ir.StringMatch{SafeRegex: new("/foo.*")},
 			},
 			overlap: true,
 		},
 		{
 			name: "connect route and plain route with same path do not overlap",
 			a: &ir.HTTPRoute{
-				Hostname:  "example.com",
-				PathMatch: &ir.StringMatch{Exact: new("/foo")},
+				OriginalHostname: "example.com",
+				PathMatch:        &ir.StringMatch{Exact: new("/foo")},
 				Traffic: &ir.TrafficFeatures{
 					HTTPUpgrade: []ir.HTTPUpgradeConfig{{Type: "CONNECT"}},
 				},
 			},
 			b: &ir.HTTPRoute{
-				Hostname:  "example.com",
-				PathMatch: &ir.StringMatch{Exact: new("/foo")},
+				OriginalHostname: "example.com",
+				PathMatch:        &ir.StringMatch{Exact: new("/foo")},
 			},
 			overlap: false,
 		},
 		{
 			name: "connect routes with different paths overlap",
 			a: &ir.HTTPRoute{
-				Hostname:  "example.com",
-				PathMatch: &ir.StringMatch{Exact: new("/foo")},
+				OriginalHostname: "example.com",
+				PathMatch:        &ir.StringMatch{Exact: new("/foo")},
 				Traffic: &ir.TrafficFeatures{
 					HTTPUpgrade: []ir.HTTPUpgradeConfig{{Type: "CONNECT"}},
 				},
 			},
 			b: &ir.HTTPRoute{
-				Hostname:  "example.com",
-				PathMatch: &ir.StringMatch{Exact: new("/bar")},
+				OriginalHostname: "example.com",
+				PathMatch:        &ir.StringMatch{Exact: new("/bar")},
 				Traffic: &ir.TrafficFeatures{
 					HTTPUpgrade: []ir.HTTPUpgradeConfig{{Type: "connect"}},
 				},
@@ -314,7 +314,7 @@ func TestBuildOverlapKey(t *testing.T) {
 		{
 			name: "connect routes with different header matches do not overlap",
 			a: &ir.HTTPRoute{
-				Hostname: "example.com",
+				OriginalHostname: "example.com",
 				HeaderMatches: []*ir.StringMatch{
 					{Name: "x-team", Exact: new("a")},
 				},
@@ -323,7 +323,7 @@ func TestBuildOverlapKey(t *testing.T) {
 				},
 			},
 			b: &ir.HTTPRoute{
-				Hostname: "example.com",
+				OriginalHostname: "example.com",
 				HeaderMatches: []*ir.StringMatch{
 					{Name: "x-team", Exact: new("b")},
 				},
@@ -336,17 +336,66 @@ func TestBuildOverlapKey(t *testing.T) {
 		{
 			name: "non-connect upgrade does not change overlap key",
 			a: &ir.HTTPRoute{
-				Hostname:  "example.com",
-				PathMatch: &ir.StringMatch{Exact: new("/foo")},
+				OriginalHostname: "example.com",
+				PathMatch:        &ir.StringMatch{Exact: new("/foo")},
 				Traffic: &ir.TrafficFeatures{
 					HTTPUpgrade: []ir.HTTPUpgradeConfig{{Type: "websocket"}},
 				},
 			},
 			b: &ir.HTTPRoute{
-				Hostname:  "example.com",
-				PathMatch: &ir.StringMatch{Exact: new("/foo")},
+				OriginalHostname: "example.com",
+				PathMatch:        &ir.StringMatch{Exact: new("/foo")},
 			},
 			overlap: true,
+		},
+		{
+			name: "exact and wildcard hostnames intersecting into the same listener hostname do not overlap",
+			// Both routes resolve to the same listener hostname, but they match
+			// different sets of requests, so the intersection must not be used
+			// for overlap detection.
+			a: &ir.HTTPRoute{
+				Hostname:         "a.example.com",
+				OriginalHostname: "a.example.com",
+				PathMatch:        &ir.StringMatch{Exact: new("/foo")},
+			},
+			b: &ir.HTTPRoute{
+				Hostname:         "a.example.com",
+				OriginalHostname: "*.example.com",
+				PathMatch:        &ir.StringMatch{Exact: new("/foo")},
+			},
+			overlap: false,
+		},
+		{
+			name: "identical wildcard hostnames are detected as overlap",
+			a: &ir.HTTPRoute{
+				Hostname:         "a.example.com",
+				OriginalHostname: "*.example.com",
+				PathMatch:        &ir.StringMatch{Exact: new("/foo")},
+			},
+			b: &ir.HTTPRoute{
+				Hostname:         "a.example.com",
+				OriginalHostname: "*.example.com",
+				PathMatch:        &ir.StringMatch{Exact: new("/foo")},
+			},
+			overlap: true,
+		},
+		{
+			name: "hostname-less route and exact hostname route do not overlap",
+			// Both routes may match the same requests when the hostname-less
+			// route is attached to a listener serving a.example.com, but they do
+			// not share the same canonical match conditions. The conflict is
+			// resolved deterministically by hostname specificity instead of
+			// being reported as an overlap.
+			a: &ir.HTTPRoute{
+				Hostname:  "a.example.com",
+				PathMatch: &ir.StringMatch{Exact: new("/foo")},
+			},
+			b: &ir.HTTPRoute{
+				Hostname:         "a.example.com",
+				OriginalHostname: "a.example.com",
+				PathMatch:        &ir.StringMatch{Exact: new("/foo")},
+			},
+			overlap: false,
 		},
 	}
 

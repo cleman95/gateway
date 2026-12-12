@@ -234,6 +234,8 @@ xdsIR:
           name: tlsroute-nested
           namespace: envoy-gateway
         name: tlsroute/envoy-gateway/tlsroute-nested
+        originalHostnames:
+        - test.dev.example.com
         tls:
           inspector:
             snis:

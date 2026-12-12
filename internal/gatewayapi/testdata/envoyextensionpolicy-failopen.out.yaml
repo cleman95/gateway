@@ -674,6 +674,7 @@ xdsIR:
           name: httproute-with-all-invalid-extensions-failopen
           namespace: default
         name: httproute/default/httproute-with-all-invalid-extensions-failopen/rule/0/match/0/www_foo_com
+        originalHostname: www.foo.com
         pathMatch:
           distinct: false
           name: ""
@@ -726,6 +727,7 @@ xdsIR:
           name: httproute-with-valid-and-invalid-extension-failopen
           namespace: default
         name: httproute/default/httproute-with-valid-and-invalid-extension-failopen/rule/0/match/0/www_foo_com
+        originalHostname: www.foo.com
         pathMatch:
           distinct: false
           name: ""
@@ -759,6 +761,7 @@ xdsIR:
           name: httproute-with-valid-and-invalid-extension-failclose
           namespace: default
         name: httproute/default/httproute-with-valid-and-invalid-extension-failclose/rule/0/match/0/www_foo_com
+        originalHostname: www.foo.com
         pathMatch:
           distinct: false
           name: ""
@@ -792,6 +795,7 @@ xdsIR:
           name: httproute-with-all-invalid-extensions-failclose
           namespace: default
         name: httproute/default/httproute-with-all-invalid-extensions-failclose/rule/0/match/0/www_foo_com
+        originalHostname: www.foo.com
         pathMatch:
           distinct: false
           name: ""
@@ -825,6 +829,7 @@ xdsIR:
           name: httproute-with-invalid-extensions-mixed-failclose-failopen
           namespace: default
         name: httproute/default/httproute-with-invalid-extensions-mixed-failclose-failopen/rule/0/match/0/www_foo_com
+        originalHostname: www.foo.com
         pathMatch:
           distinct: false
           name: ""
@@ -858,6 +863,7 @@ xdsIR:
           name: httproute-with-invalid-lua-invald-wasm-failopen
           namespace: default
         name: httproute/default/httproute-with-invalid-lua-invald-wasm-failopen/rule/0/match/0/www_foo_com
+        originalHostname: www.foo.com
         pathMatch:
           distinct: false
           name: ""

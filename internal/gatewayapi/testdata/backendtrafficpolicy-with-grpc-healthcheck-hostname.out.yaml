@@ -203,6 +203,7 @@ xdsIR:
             name: policy-for-grpc-route
             namespace: default
         name: grpcroute/default/grpcroute-1/rule/0/match/-1/grpc-1_envoyproxy_io
+        originalHostname: grpc-1.envoyproxy.io
         traffic:
           healthCheck:
             active:

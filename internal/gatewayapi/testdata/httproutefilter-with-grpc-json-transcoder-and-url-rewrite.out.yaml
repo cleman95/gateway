@@ -396,6 +396,7 @@ xdsIR:
           name: httproute-path-rewrite
           namespace: default
         name: httproute/default/httproute-path-rewrite/rule/0/match/0/path_envoyproxy_io
+        originalHostname: path.envoyproxy.io
         pathMatch:
           distinct: false
           name: ""
@@ -418,6 +419,7 @@ xdsIR:
           name: httproute-path-regex-host
           namespace: default
         name: httproute/default/httproute-path-regex-host/rule/0/match/0/path-regex_envoyproxy_io
+        originalHostname: path-regex.envoyproxy.io
         pathMatch:
           distinct: false
           name: ""
@@ -441,6 +443,7 @@ xdsIR:
           name: httproute-redirect
           namespace: default
         name: httproute/default/httproute-redirect/rule/0/match/0/redirect_envoyproxy_io
+        originalHostname: redirect.envoyproxy.io
         pathMatch:
           distinct: false
           name: ""
@@ -462,6 +465,7 @@ xdsIR:
           name: httproute-direct-response
           namespace: default
         name: httproute/default/httproute-direct-response/rule/0/match/0/direct-response_envoyproxy_io
+        originalHostname: direct-response.envoyproxy.io
         pathMatch:
           distinct: false
           name: ""
@@ -480,6 +484,7 @@ xdsIR:
           name: httproute-unresolved-filter
           namespace: default
         name: httproute/default/httproute-unresolved-filter/rule/0/match/0/unresolved_envoyproxy_io
+        originalHostname: unresolved.envoyproxy.io
         pathMatch:
           distinct: false
           name: ""
@@ -515,6 +520,7 @@ xdsIR:
           name: httproute-host-rewrite
           namespace: default
         name: httproute/default/httproute-host-rewrite/rule/0/match/0/host_envoyproxy_io
+        originalHostname: host.envoyproxy.io
         pathMatch:
           distinct: false
           name: ""

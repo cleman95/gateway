@@ -393,6 +393,7 @@ xdsIR:
             name: policy-backend-host
             namespace: default
         name: httproute/default/httproute-backend-host/rule/0/match/0/backend-route_example_com
+        originalHostname: backend-route.example.com
         pathMatch:
           distinct: false
           name: ""
@@ -439,6 +440,7 @@ xdsIR:
             name: policy-route-host
             namespace: default
         name: httproute/default/httproute-route-host/rule/0/match/0/route-fallback_example_com
+        originalHostname: route-fallback.example.com
         pathMatch:
           distinct: false
           name: ""
@@ -486,6 +488,7 @@ xdsIR:
             name: policy-btp-host
             namespace: default
         name: httproute/default/httproute-btp-host/rule/0/match/0/btp-route_example_com
+        originalHostname: btp-route.example.com
         pathMatch:
           distinct: false
           name: ""

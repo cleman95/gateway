@@ -5315,6 +5315,11 @@ func (in *TCPRoute) DeepCopyInto(out *TCPRoute) {
 		*out = new(string)
 		**out = **in
 	}
+	if in.OriginalHostnames != nil {
+		in, out := &in.OriginalHostnames, &out.OriginalHostnames
+		*out = make([]string, len(*in))
+		copy(*out, *in)
+	}
 	if in.TLS != nil {
 		in, out := &in.TLS, &out.TLS
 		*out = new(TLS)

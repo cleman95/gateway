@@ -219,6 +219,7 @@ xdsIR:
           name: httproute-1
           namespace: default
         name: httproute/default/httproute-1/rule/0/match/0/bar_example_com
+        originalHostname: bar.example.com
         pathMatch:
           distinct: false
           name: ""

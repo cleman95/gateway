@@ -152,6 +152,7 @@ xdsIR:
           name: backend
           namespace: envoy-gateway-system
         name: httproute/envoy-gateway-system/backend/rule/0/match/0/www_example_com
+        originalHostname: www.example.com
         pathMatch:
           distinct: false
           name: ""

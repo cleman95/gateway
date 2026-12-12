@@ -189,6 +189,7 @@ xdsIR:
           name: backend
           namespace: default
         name: httproute/default/backend/rule/0/match/0/www_example_com
+        originalHostname: www.example.com
         pathMatch:
           distinct: false
           name: ""

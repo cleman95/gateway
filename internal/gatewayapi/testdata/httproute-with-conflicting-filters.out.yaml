@@ -238,6 +238,7 @@ xdsIR:
           name: mirror-direct-response
           namespace: default
         name: httproute/default/mirror-direct-response/rule/0/match/0/gateway_envoyproxy_io
+        originalHostname: gateway.envoyproxy.io
         pathMatch:
           distinct: false
           name: ""
@@ -251,6 +252,7 @@ xdsIR:
           name: mirror-request-redirect
           namespace: default
         name: httproute/default/mirror-request-redirect/rule/0/match/0/gateway_envoyproxy_io
+        originalHostname: gateway.envoyproxy.io
         pathMatch:
           distinct: false
           name: ""
@@ -281,6 +283,7 @@ xdsIR:
           name: mirror-request-redirect
           namespace: default
         name: httproute/default/mirror-request-redirect/rule/1/match/0/gateway_envoyproxy_io
+        originalHostname: gateway.envoyproxy.io
         pathMatch:
           distinct: false
           name: ""
@@ -311,6 +314,7 @@ xdsIR:
           name: mirror-direct-response
           namespace: default
         name: httproute/default/mirror-direct-response/rule/1/match/0/gateway_envoyproxy_io
+        originalHostname: gateway.envoyproxy.io
         pathMatch:
           distinct: false
           name: ""

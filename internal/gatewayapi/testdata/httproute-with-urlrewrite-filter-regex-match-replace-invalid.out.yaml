@@ -383,6 +383,7 @@ xdsIR:
           name: httproute-invalid-pattern
           namespace: default
         name: httproute/default/httproute-invalid-pattern/rule/0/match/0/gateway_envoyproxy_io
+        originalHostname: gateway.envoyproxy.io
         pathMatch:
           distinct: false
           name: ""
@@ -396,6 +397,7 @@ xdsIR:
           name: httproute-missing-pattern
           namespace: default
         name: httproute/default/httproute-missing-pattern/rule/0/match/0/gateway_envoyproxy_io
+        originalHostname: gateway.envoyproxy.io
         pathMatch:
           distinct: false
           name: ""
@@ -409,6 +411,7 @@ xdsIR:
           name: httproute-multiple-path-rewrites-2
           namespace: default
         name: httproute/default/httproute-multiple-path-rewrites-2/rule/0/match/0/gateway_envoyproxy_io
+        originalHostname: gateway.envoyproxy.io
         pathMatch:
           distinct: false
           name: ""
@@ -426,6 +429,7 @@ xdsIR:
           name: httproute-multiple-path-rewrites-1
           namespace: default
         name: httproute/default/httproute-multiple-path-rewrites-1/rule/0/match/0/gateway_envoyproxy_io
+        originalHostname: gateway.envoyproxy.io
         pathMatch:
           distinct: false
           name: ""
@@ -446,6 +450,7 @@ xdsIR:
           name: httproute-multiple-regex-path-rewrites
           namespace: default
         name: httproute/default/httproute-multiple-regex-path-rewrites/rule/0/match/0/gateway_envoyproxy_io
+        originalHostname: gateway.envoyproxy.io
         pathMatch:
           distinct: false
           name: ""
@@ -466,6 +471,7 @@ xdsIR:
           name: httproute-not-found
           namespace: default
         name: httproute/default/httproute-not-found/rule/0/match/0/gateway_envoyproxy_io
+        originalHostname: gateway.envoyproxy.io
         pathMatch:
           distinct: false
           name: ""

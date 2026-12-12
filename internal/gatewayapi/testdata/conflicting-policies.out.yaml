@@ -323,6 +323,7 @@ xdsIR:
           name: bdkzlmibsivuiqav
           namespace: default
         name: httproute/default/bdkzlmibsivuiqav/rule/0/match/0/ntjxuedx_192_168_0_15_nip_io
+        originalHostname: ntjxuedx.192.168.0.15.nip.io
         pathMatch:
           distinct: false
           name: ""
@@ -368,6 +369,7 @@ xdsIR:
           name: mfqjpuycbgjrtdww
           namespace: default
         name: httproute/default/mfqjpuycbgjrtdww/rule/0/match/0/qccbahgo_qccbahgo
+        originalHostname: qccbahgo.qccbahgo
         pathMatch:
           distinct: false
           name: ""

@@ -1,0 +1,32 @@
+- address:
+    socketAddress:
+      address: '::'
+      portValue: 10080
+  filterChains:
+  - filterChainMatch:
+      serverNames:
+      - abc.example.com
+    filters:
+    - name: envoy.filters.network.tcp_proxy
+      typedConfig:
+        '@type': type.googleapis.com/envoy.extensions.filters.network.tcp_proxy.v3.TcpProxy
+        cluster: exact-newer-dest
+        statPrefix: tls-passthrough-10080
+    name: tlsroute/default/exact-newer
+  - filterChainMatch:
+      serverNames:
+      - '*.example.com'
+    filters:
+    - name: envoy.filters.network.tcp_proxy
+      typedConfig:
+        '@type': type.googleapis.com/envoy.extensions.filters.network.tcp_proxy.v3.TcpProxy
+        cluster: wildcard-older-dest
+        statPrefix: tls-passthrough-10080
+    name: tlsroute/default/wildcard-older
+  listenerFilters:
+  - name: envoy.filters.listener.tls_inspector
+    typedConfig:
+      '@type': type.googleapis.com/envoy.extensions.filters.listener.tls_inspector.v3.TlsInspector
+  maxConnectionsToAcceptPerSocketEvent: 1
+  name: tls-passthrough
+  perConnectionBufferLimitBytes: 32768

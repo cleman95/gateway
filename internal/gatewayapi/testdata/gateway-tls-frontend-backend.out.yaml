@@ -1627,6 +1627,7 @@ xdsIR:
           name: gateway-tls-frontend-backend
           namespace: default
         name: httproute/default/gateway-tls-frontend-backend/rule/0/match/-1/example_org
+        originalHostname: example.org
     - address: 0.0.0.0
       externalPort: 8443
       hostnames:
@@ -1780,6 +1781,7 @@ xdsIR:
           name: invalid-default-client-validation-config
           namespace: default
         name: httproute/default/invalid-default-client-validation-config/rule/0/match/-1/example_org
+        originalHostname: example.org
     readyListener:
       address: 0.0.0.0
       ipFamily: IPv4
@@ -1860,6 +1862,7 @@ xdsIR:
           name: invalid-gateway-backend-client-cert-no-fallback
           namespace: default
         name: httproute/default/invalid-gateway-backend-client-cert-no-fallback/rule/0/match/-1/mTLS_example_org
+        originalHostname: mTLS.example.org
     readyListener:
       address: 0.0.0.0
       ipFamily: IPv4

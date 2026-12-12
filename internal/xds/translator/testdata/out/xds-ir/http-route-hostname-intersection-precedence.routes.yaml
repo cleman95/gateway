@@ -1,0 +1,21 @@
+- ignorePortInHostMatching: true
+  name: envoy-gateway/gateway-1/listener
+  virtualHosts:
+  - domains:
+    - abc.example.com
+    name: envoy-gateway/gateway-1/listener/abc_example_com
+    routes:
+    - match:
+        prefix: /
+      name: httproute/default/exact-newer/rule/0
+      route:
+        cluster: exact-newer-dest
+        upgradeConfigs:
+        - upgradeType: websocket
+    - match:
+        prefix: /
+      name: httproute/default/wildcard-older/rule/0
+      route:
+        cluster: wildcard-older-dest
+        upgradeConfigs:
+        - upgradeType: websocket

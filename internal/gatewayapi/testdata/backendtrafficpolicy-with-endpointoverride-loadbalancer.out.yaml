@@ -231,6 +231,7 @@ xdsIR:
           name: httproute-2
           namespace: default
         name: httproute/default/httproute-2/rule/0/match/0/gateway_envoyproxy_io
+        originalHostname: gateway.envoyproxy.io
         pathMatch:
           distinct: false
           name: ""
@@ -265,6 +266,7 @@ xdsIR:
             name: policy-for-header-override
             namespace: default
         name: httproute/default/httproute-1/rule/0/match/0/gateway_envoyproxy_io
+        originalHostname: gateway.envoyproxy.io
         pathMatch:
           distinct: false
           name: ""

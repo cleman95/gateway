@@ -1994,6 +1994,21 @@ func (t *Translator) processHTTPRouteParentRefListener(route RouteContext, route
 			continue
 		}
 
+		// Map each intersecting host back to the route hostname that produced it,
+		// so the route's own hostname specificity is preserved in the IR for
+		// hostname conflict resolution. A host can be produced by several route
+		// hostnames, e.g. a route with ["abc.example.com", "*.example.com"]; keep
+		// the most specific one.
+		hostOriginalHostname := make(map[string]string, len(hosts))
+		for _, routeHostname := range GetHostnames(route) {
+			for _, host := range computeHosts([]string{routeHostname}, listener) {
+				if cur, ok := hostOriginalHostname[host]; !ok ||
+					hostnameSpecificity(routeHostname) > hostnameSpecificity(cur) {
+					hostOriginalHostname[host] = routeHostname
+				}
+			}
+		}
+
 		gwIR := xdsIR[t.getIRKey(listener.gateway.Gateway)]
 
 		perHostRoutes := make([]*ir.HTTPRoute, 0, len(hosts)*len(routesWithBackends))
@@ -2027,6 +2042,7 @@ func (t *Translator) processHTTPRouteParentRefListener(route RouteContext, route
 				underscoredHost := strings.ReplaceAll(host, ".", "_")
 				routeRoute.Name = fmt.Sprintf("%s/%s", routeRoute.Name, underscoredHost)
 				routeRoute.Hostname = host
+				routeRoute.OriginalHostname = hostOriginalHostname[host]
 
 				if routeWithBackends.routeBackendDestinations != nil {
 					routeRoute.Destination = t.routeDestinationForListener(
@@ -2308,7 +2324,12 @@ func (t *Translator) checkIneffectiveBackendPriority(httpRoutes []*HTTPRouteCont
 // are sorted so that ordering does not affect equality.
 func buildOverlapKey(r *ir.HTTPRoute) overlapKey {
 	k := overlapKey{
-		hostname: r.Hostname,
+		// Use the original route hostname rather than the intersection with the
+		// listener hostname: routes with an exact hostname and routes with a
+		// wildcard hostname can intersect into the same listener hostname while
+		// still matching different sets of requests, so they must not be
+		// reported as overlapping.
+		hostname: r.OriginalHostname,
 		headers:  stringMatchSliceKey(r.HeaderMatches, true),
 		query:    stringMatchSliceKey(r.QueryParamMatches, false),
 		cookies:  stringMatchSliceKey(r.CookieMatches, false),
@@ -2654,7 +2675,10 @@ func (t *Translator) processTLSRouteParentRefs(tlsRoute *TLSRouteContext, resour
 
 				irRoute := &ir.TCPRoute{
 					Name: irTCPRouteName(tlsRoute),
-					TLS:  tlsConfig,
+					// Keep the route's own hostnames around to resolve conflicts
+					// between TLSRoutes whose hostnames intersect.
+					OriginalHostnames: GetHostnames(tlsRoute),
+					TLS:               tlsConfig,
 					// routeRuleName is always nil for TLS: its route metadata never carries a
 					// rule-scoped section name, so a rule-scoped BTP/CTP setting can never apply
 					// to it - there's no rule-scope divergence to protect against. Route- and

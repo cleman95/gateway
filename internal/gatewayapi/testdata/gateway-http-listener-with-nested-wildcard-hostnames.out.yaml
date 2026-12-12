@@ -305,6 +305,7 @@ xdsIR:
           name: httproute-apex
           namespace: envoy-gateway
         name: httproute/envoy-gateway/httproute-apex/rule/0/match/0/other_example_com
+        originalHostname: other.example.com
         pathMatch:
           distinct: false
           name: ""
@@ -350,6 +351,7 @@ xdsIR:
           name: httproute-nested
           namespace: envoy-gateway
         name: httproute/envoy-gateway/httproute-nested/rule/0/match/0/test_dev_example_com
+        originalHostname: test.dev.example.com
         pathMatch:
           distinct: false
           name: ""

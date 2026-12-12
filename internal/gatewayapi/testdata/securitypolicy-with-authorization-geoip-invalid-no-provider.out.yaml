@@ -295,6 +295,7 @@ xdsIR:
           name: httproute-geo
           namespace: default
         name: httproute/default/httproute-geo/rule/0/match/0/www_example_com
+        originalHostname: www.example.com
         pathMatch:
           distinct: false
           name: ""

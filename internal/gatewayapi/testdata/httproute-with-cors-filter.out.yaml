@@ -298,6 +298,7 @@ xdsIR:
           name: httproute-cors-specific-methods
           namespace: default
         name: httproute/default/httproute-cors-specific-methods/rule/0/match/0/cors-preflight/gateway_envoyproxy_io
+        originalHostname: gateway.envoyproxy.io
         pathMatch:
           distinct: false
           name: ""
@@ -345,6 +346,7 @@ xdsIR:
           name: httproute-cors-specific-methods
           namespace: default
         name: httproute/default/httproute-cors-specific-methods/rule/0/match/0/gateway_envoyproxy_io
+        originalHostname: gateway.envoyproxy.io
         pathMatch:
           distinct: false
           name: ""
@@ -397,6 +399,7 @@ xdsIR:
           name: httproute-cors-exact
           namespace: default
         name: httproute/default/httproute-cors-exact/rule/0/match/0/gateway_envoyproxy_io
+        originalHostname: gateway.envoyproxy.io
         pathMatch:
           distinct: false
           name: ""
@@ -438,6 +441,7 @@ xdsIR:
           name: httproute-cors-wildcard
           namespace: default
         name: httproute/default/httproute-cors-wildcard/rule/0/match/0/gateway_envoyproxy_io
+        originalHostname: gateway.envoyproxy.io
         pathMatch:
           distinct: false
           name: ""

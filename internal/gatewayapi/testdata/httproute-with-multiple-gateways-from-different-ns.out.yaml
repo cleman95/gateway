@@ -250,6 +250,7 @@ xdsIR:
           name: targeted-route
           namespace: envoy-gateway
         name: httproute/envoy-gateway/targeted-route/rule/0/match/0/targeted_a_example_com
+        originalHostname: targeted.a.example.com
         pathMatch:
           distinct: false
           name: ""
@@ -330,6 +331,7 @@ xdsIR:
           name: targeted-route
           namespace: envoy-gateway
         name: httproute/envoy-gateway/targeted-route/rule/0/match/0/targeted_b_example_com
+        originalHostname: targeted.b.example.com
         pathMatch:
           distinct: false
           name: ""

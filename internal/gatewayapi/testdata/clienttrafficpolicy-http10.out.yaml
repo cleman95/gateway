@@ -593,6 +593,7 @@ xdsIR:
           name: httproute-1
           namespace: envoy-gateway
         name: httproute/envoy-gateway/httproute-1/rule/0/match/0/route_example_com
+        originalHostname: route.example.com
         pathMatch:
           distinct: false
           name: ""
@@ -641,6 +642,7 @@ xdsIR:
           name: httproute-1
           namespace: envoy-gateway
         name: httproute/envoy-gateway/httproute-1/rule/0/match/0/route_example_com
+        originalHostname: route.example.com
         pathMatch:
           distinct: false
           name: ""
@@ -673,6 +675,7 @@ xdsIR:
           name: httproute-2
           namespace: envoy-gateway
         name: httproute/envoy-gateway/httproute-2/rule/0/match/0/route2_example_com
+        originalHostname: route2.example.com
         pathMatch:
           distinct: false
           name: ""

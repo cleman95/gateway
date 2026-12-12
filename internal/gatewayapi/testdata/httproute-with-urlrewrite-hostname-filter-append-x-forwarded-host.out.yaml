@@ -256,6 +256,7 @@ xdsIR:
           name: httproute-only-append-flag
           namespace: default
         name: httproute/default/httproute-only-append-flag/rule/0/match/0/gateway_envoyproxy_io
+        originalHostname: gateway.envoyproxy.io
         pathMatch:
           distinct: false
           name: ""
@@ -288,6 +289,7 @@ xdsIR:
           name: httproute-disable-append
           namespace: default
         name: httproute/default/httproute-disable-append/rule/0/match/0/gateway_envoyproxy_io
+        originalHostname: gateway.envoyproxy.io
         pathMatch:
           distinct: false
           name: ""
@@ -322,6 +324,7 @@ xdsIR:
           name: httproute-enable-append
           namespace: default
         name: httproute/default/httproute-enable-append/rule/0/match/0/gateway_envoyproxy_io
+        originalHostname: gateway.envoyproxy.io
         pathMatch:
           distinct: false
           name: ""

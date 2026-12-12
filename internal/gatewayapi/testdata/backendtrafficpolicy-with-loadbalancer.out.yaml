@@ -712,6 +712,7 @@ xdsIR:
             name: policy-for-route2
             namespace: default
         name: httproute/default/httproute-2/rule/0/match/0/gateway_envoyproxy_io
+        originalHostname: gateway.envoyproxy.io
         pathMatch:
           distinct: false
           name: ""
@@ -751,6 +752,7 @@ xdsIR:
             name: policy-for-route3
             namespace: default
         name: httproute/default/httproute-3/rule/0/match/0/gateway_envoyproxy_io
+        originalHostname: gateway.envoyproxy.io
         pathMatch:
           distinct: false
           name: ""
@@ -790,6 +792,7 @@ xdsIR:
             name: policy-for-route4
             namespace: default
         name: httproute/default/httproute-4/rule/0/match/0/gateway_envoyproxy_io
+        originalHostname: gateway.envoyproxy.io
         pathMatch:
           distinct: false
           name: ""
@@ -829,6 +832,7 @@ xdsIR:
             name: policy-for-route5
             namespace: default
         name: httproute/default/httproute-5/rule/0/match/0/gateway_envoyproxy_io
+        originalHostname: gateway.envoyproxy.io
         pathMatch:
           distinct: false
           name: ""
@@ -878,6 +882,7 @@ xdsIR:
             name: policy-for-route
             namespace: default
         name: httproute/default/httproute-1/rule/0/match/0/gateway_envoyproxy_io
+        originalHostname: gateway.envoyproxy.io
         pathMatch:
           distinct: false
           name: ""

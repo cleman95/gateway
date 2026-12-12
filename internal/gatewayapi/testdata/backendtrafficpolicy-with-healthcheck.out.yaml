@@ -845,6 +845,7 @@ xdsIR:
             name: policy-for-gateway
             namespace: envoy-gateway
         name: grpcroute/default/grpcroute-1/rule/0/match/-1/grpc-1_envoyproxy_io
+        originalHostname: grpc-1.envoyproxy.io
         traffic:
           healthCheck:
             active:
@@ -900,6 +901,7 @@ xdsIR:
             name: policy-for-grpc-route-3
             namespace: default
         name: grpcroute/default/grpcroute-3/rule/0/match/-1/grpc-3_envoyproxy_io
+        originalHostname: grpc-3.envoyproxy.io
         traffic:
           healthCheck:
             active:
@@ -939,6 +941,7 @@ xdsIR:
             name: policy-for-grpc-route
             namespace: default
         name: grpcroute/default/grpcroute-2/rule/0/match/-1/grpc-2_envoyproxy_io
+        originalHostname: grpc-2.envoyproxy.io
         traffic:
           healthCheck:
             active:
@@ -1023,6 +1026,7 @@ xdsIR:
             name: policy-for-route-2
             namespace: default
         name: httproute/default/httproute-2/rule/0/match/0/gateway_envoyproxy_io
+        originalHostname: gateway.envoyproxy.io
         pathMatch:
           distinct: false
           name: ""
@@ -1077,6 +1081,7 @@ xdsIR:
             name: policy-for-route-3
             namespace: default
         name: httproute/default/httproute-3/rule/0/match/0/gateway_envoyproxy_io
+        originalHostname: gateway.envoyproxy.io
         pathMatch:
           distinct: false
           name: ""
@@ -1131,6 +1136,7 @@ xdsIR:
             name: policy-for-route-4
             namespace: default
         name: httproute/default/httproute-4/rule/0/match/0/gateway_envoyproxy_io
+        originalHostname: gateway.envoyproxy.io
         pathMatch:
           distinct: false
           name: ""
@@ -1195,6 +1201,7 @@ xdsIR:
             name: policy-for-route-5
             namespace: default
         name: httproute/default/httproute-5/rule/0/match/0/gateway_envoyproxy_io
+        originalHostname: gateway.envoyproxy.io
         pathMatch:
           distinct: false
           name: ""
@@ -1238,6 +1245,7 @@ xdsIR:
             name: policy-for-route-1
             namespace: default
         name: httproute/default/httproute-1/rule/0/match/0/gateway_envoyproxy_io
+        originalHostname: gateway.envoyproxy.io
         pathMatch:
           distinct: false
           name: ""

@@ -341,6 +341,7 @@ xdsIR:
           name: httproute-2
           namespace: envoy-gateway
         name: httproute/envoy-gateway/httproute-2/rule/0/match/0/example_com
+        originalHostname: example.com
         pathMatch:
           distinct: false
           name: ""
@@ -375,6 +376,7 @@ xdsIR:
           name: httproute-3
           namespace: envoy-gateway
         name: httproute/envoy-gateway/httproute-3/rule/0/match/0/example_com
+        originalHostname: example.com
         pathMatch:
           distinct: false
           name: ""
@@ -409,6 +411,7 @@ xdsIR:
           name: httproute-4
           namespace: envoy-gateway
         name: httproute/envoy-gateway/httproute-4/rule/0/match/0/example_net
+        originalHostname: example.net
         pathMatch:
           distinct: false
           name: ""
@@ -439,6 +442,7 @@ xdsIR:
           name: httproute-5
           namespace: envoy-gateway
         name: httproute/envoy-gateway/httproute-5/rule/0/match/0/example_net
+        originalHostname: example.net
         pathMatch:
           distinct: false
           name: ""
@@ -469,6 +473,7 @@ xdsIR:
           name: httproute-6
           namespace: envoy-gateway
         name: httproute/envoy-gateway/httproute-6/rule/0/match/0/*_com
+        originalHostname: '*.com'
         pathMatch:
           distinct: false
           name: ""
@@ -499,6 +504,7 @@ xdsIR:
           name: httproute-6
           namespace: envoy-gateway
         name: httproute/envoy-gateway/httproute-6/rule/0/match/0/*_net
+        originalHostname: '*.net'
         pathMatch:
           distinct: false
           name: ""

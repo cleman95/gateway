@@ -298,6 +298,7 @@ xdsIR:
           name: httproute-1
           namespace: default
         name: httproute/default/httproute-1/rule/0/match/0/www_foo_com
+        originalHostname: www.foo.com
         pathMatch:
           distinct: false
           name: ""
@@ -358,6 +359,7 @@ xdsIR:
           name: httproute-1
           namespace: default
         name: httproute/default/httproute-1/rule/1/match/0/www_foo_com
+        originalHostname: www.foo.com
         pathMatch:
           distinct: false
           name: ""
@@ -418,6 +420,7 @@ xdsIR:
           name: httproute-2
           namespace: default
         name: httproute/default/httproute-2/rule/0/match/0/www_bar_com
+        originalHostname: www.bar.com
         pathMatch:
           distinct: false
           name: ""

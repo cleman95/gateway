@@ -161,6 +161,7 @@ xdsIR:
           name: httproute-1
           namespace: default
         name: httproute/default/httproute-1/rule/0/match/0/*_envoyproxy_io
+        originalHostname: '*.envoyproxy.io'
         pathMatch:
           distinct: false
           name: ""

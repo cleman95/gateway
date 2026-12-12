@@ -225,6 +225,7 @@ xdsIR:
           name: httproute-1
           namespace: default
         name: httproute/default/httproute-1/rule/0/match/0/listener-1_gateway-1_envoyproxy_io
+        originalHostname: listener-1.gateway-1.envoyproxy.io
         pathMatch:
           distinct: false
           name: ""

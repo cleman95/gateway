@@ -419,6 +419,7 @@ xdsIR:
             name: policy-for-httproute-with-no-overrides
             namespace: default
         name: httproute/default/httproute-with-no-overrides/rule/0/match/0/gateway_envoyproxy_io
+        originalHostname: gateway.envoyproxy.io
         pathMatch:
           distinct: false
           name: ""
@@ -466,6 +467,7 @@ xdsIR:
             name: policy-for-httproute-with-overrides
             namespace: default
         name: httproute/default/httproute-with-overrides/rule/0/match/0/gateway_envoyproxy_io
+        originalHostname: gateway.envoyproxy.io
         pathMatch:
           distinct: false
           name: ""
@@ -515,6 +517,7 @@ xdsIR:
             name: policy-for-grpcroute-with-overrides
             namespace: default
         name: grpcroute/default/grpcroute-with-overrides/rule/0/match/-1/grpc-with-overrides_envoyproxy_io
+        originalHostname: grpc-with-overrides.envoyproxy.io
         traffic:
           healthCheck:
             active:
@@ -556,6 +559,7 @@ xdsIR:
             name: policy-for-grpcroute-with-no-overrides
             namespace: default
         name: grpcroute/default/grpcroute-with-no-overrides/rule/0/match/-1/grpc-with-no-overrides_envoyproxy_io
+        originalHostname: grpc-with-no-overrides.envoyproxy.io
         traffic:
           healthCheck:
             active:

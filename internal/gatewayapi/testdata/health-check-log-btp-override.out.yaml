@@ -297,6 +297,7 @@ xdsIR:
             name: btp-route-1
             namespace: envoy-gateway
         name: httproute/envoy-gateway/httproute-1/rule/0/match/0/www_foo_com
+        originalHostname: www.foo.com
         pathMatch:
           distinct: false
           name: ""
@@ -347,6 +348,7 @@ xdsIR:
             name: btp-route-2
             namespace: envoy-gateway
         name: httproute/envoy-gateway/httproute-2/rule/0/match/0/www_bar_com
+        originalHostname: www.bar.com
         pathMatch:
           distinct: false
           name: ""

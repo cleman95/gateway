@@ -1246,6 +1246,13 @@ type HTTPRoute struct {
 	StatName *string `json:"statName,omitempty" yaml:"statName,omitempty"`
 	// Hostname that the route matches against
 	Hostname string `json:"hostname" yaml:"hostname,omitempty"`
+	// OriginalHostname is the route hostname, before being intersected with the
+	// listener hostname, that produced Hostname. It is empty when the route does
+	// not specify any hostnames. It is used to resolve conflicts between routes
+	// whose hostnames intersect: an exact hostname outranks a wildcard one, and
+	// a more specific wildcard outranks a less specific one, regardless of the
+	// routes' creation timestamps.
+	OriginalHostname string `json:"originalHostname,omitempty" yaml:"originalHostname,omitempty"`
 	// IsHTTP2 is set if the route is configured to serve HTTP2 traffic
 	IsHTTP2 bool `json:"isHTTP2" yaml:"isHTTP2"`
 	// PathMatch defines the match conditions on the path.
@@ -3160,6 +3167,13 @@ type TCPRoute struct {
 	Name string `json:"name" yaml:"name"`
 	// StatName is the name of the route used for statistics and metrics.
 	StatName *string `json:"statName,omitempty" yaml:"statName,omitempty"`
+	// OriginalHostnames are the route hostnames, before being intersected with
+	// the listener hostname, that produced the SNIs of this route. They are
+	// empty when the route does not specify any hostnames. They are used to
+	// resolve conflicts between routes whose hostnames intersect: an exact
+	// hostname outranks a wildcard one, and a more specific wildcard outranks a
+	// less specific one, regardless of the routes' creation timestamps.
+	OriginalHostnames []string `json:"originalHostnames,omitempty" yaml:"originalHostnames,omitempty"`
 	// TLS holds information for configuring TLS on a listener
 	TLS *TLS `json:"tls,omitempty" yaml:"tls,omitempty"`
 	// Destinations associated with TCP traffic to the service.

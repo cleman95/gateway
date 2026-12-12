@@ -1,0 +1,38 @@
+http:
+- name: "envoy-gateway/gateway-1/listener"
+  address: "0.0.0.0"
+  port: 10080
+  hostnames:
+  - "abc.example.com"
+  path:
+    escapedSlashesAction: UnescapeAndRedirect
+    mergeSlashes: true
+  routes:
+  # The IR routes are already sorted by hostname specificity by the gatewayapi
+  # translator: the exact route comes first even though it was created after
+  # the wildcard one. This test asserts the order is preserved when the routes
+  # are grouped into the virtual host.
+  - name: "httproute/default/exact-newer/rule/0"
+    hostname: "abc.example.com"
+    originalHostname: "abc.example.com"
+    pathMatch:
+      prefix: /
+    destination:
+      name: "exact-newer-dest"
+      settings:
+      - endpoints:
+        - host: "7.7.7.8"
+          port: 8080
+        name: "exact-newer-dest/backend/0"
+  - name: "httproute/default/wildcard-older/rule/0"
+    hostname: "abc.example.com"
+    originalHostname: "*.example.com"
+    pathMatch:
+      prefix: /
+    destination:
+      name: "wildcard-older-dest"
+      settings:
+      - endpoints:
+        - host: "7.7.7.7"
+          port: 8080
+        name: "wildcard-older-dest/backend/0"

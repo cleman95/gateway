@@ -390,6 +390,7 @@ xdsIR:
           name: httproute-valid
           namespace: default
         name: httproute/default/httproute-valid/rule/0/match/0/valid_example_com
+        originalHostname: valid.example.com
         pathMatch:
           distinct: false
           name: ""
@@ -449,6 +450,7 @@ xdsIR:
           name: httproute-invalid
           namespace: default
         name: httproute/default/httproute-invalid/rule/0/match/0/invalid_example_com
+        originalHostname: invalid.example.com
         pathMatch:
           distinct: false
           name: ""

@@ -412,6 +412,7 @@ xdsIR:
           namespace: default
           sectionName: rule-1
         name: httproute/default/httproute-1/rule/0/match/0/bar_example_com
+        originalHostname: bar.example.com
         pathMatch:
           distinct: false
           name: ""
@@ -447,6 +448,7 @@ xdsIR:
           namespace: default
           sectionName: rule-2
         name: httproute/default/httproute-1/rule/1/match/0/bar_example_com
+        originalHostname: bar.example.com
         pathMatch:
           distinct: false
           name: ""
@@ -483,6 +485,7 @@ xdsIR:
           namespace: default
           sectionName: rule-1
         name: httproute/default/httproute-1/rule/0/match/0/foo_example_com
+        originalHostname: foo.example.com
         pathMatch:
           distinct: false
           name: ""
@@ -518,6 +521,7 @@ xdsIR:
           namespace: default
           sectionName: rule-2
         name: httproute/default/httproute-1/rule/1/match/0/foo_example_com
+        originalHostname: foo.example.com
         pathMatch:
           distinct: false
           name: ""
@@ -550,6 +554,7 @@ xdsIR:
           name: httproute-2
           namespace: default
         name: httproute/default/httproute-2/rule/0/match/0/gateway_envoyproxy_io
+        originalHostname: gateway.envoyproxy.io
         pathMatch:
           distinct: false
           name: ""

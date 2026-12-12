@@ -611,6 +611,7 @@ xdsIR:
           name: httproute-1
           namespace: default
         name: httproute/default/httproute-1/rule/0/match/0/www_foo_com
+        originalHostname: www.foo.com
         pathMatch:
           distinct: false
           name: ""
@@ -642,6 +643,7 @@ xdsIR:
           name: httproute-2
           namespace: default
         name: httproute/default/httproute-2/rule/0/match/0/www_bar_com
+        originalHostname: www.bar.com
         pathMatch:
           distinct: false
           name: ""
@@ -675,6 +677,7 @@ xdsIR:
           name: httproute-3
           namespace: default
         name: httproute/default/httproute-3/rule/0/match/0/www_baz_com
+        originalHostname: www.baz.com
         pathMatch:
           distinct: false
           name: ""
@@ -752,6 +755,7 @@ xdsIR:
           name: httproute-4
           namespace: default
         name: httproute/default/httproute-4/rule/0/match/0/www_qux_com
+        originalHostname: www.qux.com
         pathMatch:
           distinct: false
           name: ""
@@ -831,6 +835,7 @@ xdsIR:
           name: httproute-5
           namespace: default
         name: httproute/default/httproute-5/rule/0/match/0/www_quux_com
+        originalHostname: www.quux.com
         pathMatch:
           distinct: false
           name: ""

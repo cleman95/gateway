@@ -308,6 +308,7 @@ xdsIR:
           name: httproute-301
           namespace: default
         name: httproute/default/httproute-301/rule/0/match/0/gateway_envoyproxy_io
+        originalHostname: gateway.envoyproxy.io
         pathMatch:
           distinct: false
           name: ""
@@ -324,6 +325,7 @@ xdsIR:
           name: httproute-302
           namespace: default
         name: httproute/default/httproute-302/rule/0/match/0/gateway_envoyproxy_io
+        originalHostname: gateway.envoyproxy.io
         pathMatch:
           distinct: false
           name: ""
@@ -340,6 +342,7 @@ xdsIR:
           name: httproute-303
           namespace: default
         name: httproute/default/httproute-303/rule/0/match/0/gateway_envoyproxy_io
+        originalHostname: gateway.envoyproxy.io
         pathMatch:
           distinct: false
           name: ""
@@ -356,6 +359,7 @@ xdsIR:
           name: httproute-307
           namespace: default
         name: httproute/default/httproute-307/rule/0/match/0/gateway_envoyproxy_io
+        originalHostname: gateway.envoyproxy.io
         pathMatch:
           distinct: false
           name: ""
@@ -372,6 +376,7 @@ xdsIR:
           name: httproute-308
           namespace: default
         name: httproute/default/httproute-308/rule/0/match/0/gateway_envoyproxy_io
+        originalHostname: gateway.envoyproxy.io
         pathMatch:
           distinct: false
           name: ""

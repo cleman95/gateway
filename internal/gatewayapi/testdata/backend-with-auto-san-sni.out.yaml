@@ -436,6 +436,7 @@ xdsIR:
           name: httproute-backend-without-sni-and-btlsp
           namespace: envoy-gateway
         name: httproute/envoy-gateway/httproute-backend-without-sni-and-btlsp/rule/0/match/0/backend-without-sni-and-btlsp_example_com
+        originalHostname: backend-without-sni-and-btlsp.example.com
         pathMatch:
           distinct: false
           exact: /backend-without-sni-and-btlsp
@@ -475,6 +476,7 @@ xdsIR:
           name: httproute-backend-with-sni-and-btlsp
           namespace: envoy-gateway
         name: httproute/envoy-gateway/httproute-backend-with-sni-and-btlsp/rule/0/match/0/backend-with-sni-and-btlsp_example_com
+        originalHostname: backend-with-sni-and-btlsp.example.com
         pathMatch:
           distinct: false
           exact: /backend-with-sni-and-btlsp
@@ -511,6 +513,7 @@ xdsIR:
           name: httproute-backend-without-sni
           namespace: envoy-gateway
         name: httproute/envoy-gateway/httproute-backend-without-sni/rule/0/match/0/backend-without-sni_example_com
+        originalHostname: backend-without-sni.example.com
         pathMatch:
           distinct: false
           exact: /backend-without-sni
@@ -548,6 +551,7 @@ xdsIR:
           name: httproute-backend-with-sni
           namespace: envoy-gateway
         name: httproute/envoy-gateway/httproute-backend-with-sni/rule/0/match/0/backend-with-sni_example_com
+        originalHostname: backend-with-sni.example.com
         pathMatch:
           distinct: false
           exact: /backend-with-sni

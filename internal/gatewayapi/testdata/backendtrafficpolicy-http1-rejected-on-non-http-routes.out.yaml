@@ -611,6 +611,8 @@ xdsIR:
             name: policy-tls
             namespace: default
         name: tlsroute/default/tls-app-1
+        originalHostnames:
+        - foo.com
         tls:
           inspector:
             snis:
